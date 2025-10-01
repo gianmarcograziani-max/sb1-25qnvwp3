@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Graziani Viaggi</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="login-container">
+        <div class="login-box">
+          <div class="login-header">
+            <img src="/Logo.png" alt="Graziani Viaggi" class="login-logo">
+            <h1>Fleet Management Login</h1>
+            <p>Sign in to manage your bus fleet</p>
+          </div>
+
+          <form id="loginForm" class="login-form">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" required placeholder="your@email.com" autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" required placeholder="Enter your password" autocomplete="current-password">
+            </div>
+
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+            <button type="submit" class="btn-primary">Sign In</button>
+          </form>
+
+          <div class="login-footer">
+            <a href="/">← Back to Booking</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/login.ts"></script>
+  </body>
+</html>

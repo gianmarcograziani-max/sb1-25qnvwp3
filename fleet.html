@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fleet Management - Graziani Viaggi</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="container">
+        <header>
+          <div class="header-content">
+            <img src="/Logo.png" alt="Graziani Viaggi" class="logo">
+            <div class="header-text">
+              <h1>Fleet Management</h1>
+              <p>Manage your bus fleet</p>
+            </div>
+          </div>
+          <nav class="nav-links">
+            <a href="/">Booking</a>
+            <a href="/fleet.html" class="active">Fleet Management</a>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+          </nav>
+        </header>
+
+        <div class="fleet-container">
+          <div class="fleet-header">
+            <h2>Your Bus Fleet</h2>
+            <button id="addBusBtn" class="btn-primary">+ Add New Bus</button>
+          </div>
+
+          <div id="fleetGrid" class="fleet-grid">
+            <div class="loading">Loading buses...</div>
+          </div>
+        </div>
+
+        <div id="busModal" class="modal" style="display: none;">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2 id="modalTitle">Add New Bus</h2>
+              <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="busForm">
+              <div class="form-group">
+                <label for="busName">Bus Name *</label>
+                <input type="text" id="busName" required placeholder="e.g., Luxury Coach 1">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="licensePlate">License Plate *</label>
+                  <input type="text" id="licensePlate" required placeholder="ABC-1234">
+                </div>
+                <div class="form-group">
+                  <label for="capacity">Capacity *</label>
+                  <input type="number" id="capacity" required min="1" placeholder="50">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="busType">Type *</label>
+                  <select id="busType" required>
+                    <option value="">Select type</option>
+                    <option value="standard">Standard</option>
+                    <option value="luxury">Luxury</option>
+                    <option value="minibus">Minibus</option>
+                    <option value="coach">Coach</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="year">Year *</label>
+                  <input type="number" id="year" required min="1990" max="2030" placeholder="2023">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dailyRate">Daily Rate (€) *</label>
+                  <input type="number" id="dailyRate" required step="0.01" min="0" placeholder="150.00">
+                </div>
+                <div class="form-group">
+                  <label for="hourlyRate">Hourly Rate (€) *</label>
+                  <input type="number" id="hourlyRate" required step="0.01" min="0" placeholder="25.00">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="perKmRate">Per KM Rate (€) *</label>
+                <input type="number" id="perKmRate" required step="0.01" min="0" placeholder="2.50">
+              </div>
+
+              <div class="form-group">
+                <label for="busStatus">Status *</label>
+                <select id="busStatus" required>
+                  <option value="available">Available</option>
+                  <option value="maintenance">Maintenance</option>
+                  <option value="in_use">In Use</option>
+                  <option value="retired">Retired</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="imageUrl">Image URL</label>
+                <input type="url" id="imageUrl" placeholder="https://example.com/bus-image.jpg">
+              </div>
+
+              <div class="form-group">
+                <label>Amenities</label>
+                <div class="checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" value="wifi" class="amenity-checkbox">
+                    <span>WiFi</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" value="ac" class="amenity-checkbox">
+                    <span>Air Conditioning</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" value="restroom" class="amenity-checkbox">
+                    <span>Restroom</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" value="tv" class="amenity-checkbox">
+                    <span>TV/Entertainment</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" value="usb_charging" class="amenity-checkbox">
+                    <span>USB Charging</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" value="reclining_seats" class="amenity-checkbox">
+                    <span>Reclining Seats</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="modal-actions">
+                <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+                <button type="submit" class="btn-primary">Save Bus</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/fleet-manager.ts"></script>
+  </body>
+</html>

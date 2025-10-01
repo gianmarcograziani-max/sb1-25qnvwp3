@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Graziani Viaggi Booking</title>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBHAUAkpLp8OuJUtDH4Xs5_698GXhwbFRg&libraries=places" async defer></script>
+  </head>
+  <body>
+    <div id="app">
+      <div class="container">
+        <header>
+          <div class="header-content">
+            <img src="/Logo.png" alt="Graziani Viaggi" class="logo">
+            <div class="header-text">
+              <h1>Graziani Viaggi Booking</h1>
+              <p>Book your bus trip easily</p>
+            </div>
+          </div>
+        </header>
+
+        <div class="booking-layout">
+          <div class="booking-form">
+            <form id="bookingForm">
+              <div class="form-section">
+                <h2>Trip Details</h2>
+
+                <div class="form-group">
+                  <label>Trip Type</label>
+                  <div class="radio-group">
+                    <label class="radio-label">
+                      <input type="radio" name="tripType" value="one-way" checked>
+                      <span>One Way</span>
+                    </label>
+                    <label class="radio-label">
+                      <input type="radio" name="tripType" value="round-trip">
+                      <span>Round Trip</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="pickupLocation">Pickup Location *</label>
+                  <input type="text" id="pickupLocation" required placeholder="Enter pickup address">
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="pickupDate">Pickup Date *</label>
+                    <input type="date" id="pickupDate" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="pickupTime">Pickup Time *</label>
+                    <input type="time" id="pickupTime" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="dropoffLocation">Drop-off Location *</label>
+                  <input type="text" id="dropoffLocation" required placeholder="Enter drop-off address">
+                </div>
+
+                <div class="form-row round-trip-fields" style="display: none;">
+                  <div class="form-group">
+                    <label for="dropoffDate">Return Date</label>
+                    <input type="date" id="dropoffDate">
+                  </div>
+                  <div class="form-group">
+                    <label for="dropoffTime">Return Time</label>
+                    <input type="time" id="dropoffTime">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Intermediate Stops</label>
+                  <div id="intermediateStops"></div>
+                  <button type="button" id="addStop" class="btn-secondary">+ Add Stop</button>
+                </div>
+
+                <div class="form-group">
+                  <label for="busSelect">Select Bus</label>
+                  <select id="busSelect" class="bus-select">
+                    <option value="">Loading buses...</option>
+                  </select>
+                  <small>Optional: Choose a specific bus from our fleet</small>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <h2>Contact Information</h2>
+
+                <div class="form-group">
+                  <label for="customerName">Full Name *</label>
+                  <input type="text" id="customerName" required placeholder="Your name">
+                </div>
+
+                <div class="form-group">
+                  <label for="customerEmail">Email *</label>
+                  <input type="email" id="customerEmail" required placeholder="your@email.com">
+                </div>
+
+                <div class="form-group">
+                  <label for="customerPhone">Phone Number *</label>
+                  <input type="tel" id="customerPhone" required placeholder="+1 (555) 000-0000">
+                </div>
+
+                <div class="form-group">
+                  <label for="notes">Additional Notes</label>
+                  <textarea id="notes" rows="3" placeholder="Any special requirements or notes"></textarea>
+                </div>
+              </div>
+
+              <div class="price-display" id="priceDisplay" style="display: none;">
+                <div class="price-details">
+                  <div class="price-item">
+                    <span>Distance:</span>
+                    <strong id="distanceValue">-</strong>
+                  </div>
+                  <div class="price-item">
+                    <span>Duration:</span>
+                    <strong id="durationValue">-</strong>
+                  </div>
+                  <div class="price-total">
+                    <span>Estimated Price:</span>
+                    <strong id="priceValue">-</strong>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" id="calculateBtn" class="btn-secondary">Calculate Price</button>
+              <button type="submit" class="btn-primary" disabled>Submit Booking</button>
+            </form>
+          </div>
+
+          <div class="map-container">
+            <div id="map"></div>
+            <div class="map-notice">
+              <p>Map preview will appear here after calculating the route</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
